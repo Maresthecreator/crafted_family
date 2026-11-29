@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://y305km28m5vd"]
+
+[ext_resource type="Script" uid="uid://dd7cgmx588a18" path="res://yusi_movement3d.gd" id="3_fygpe"]
+[ext_resource type="Texture2D" uid="uid://bilspr5daffi" path="res://icon.svg" id="3_j1dg6"]
+[ext_resource type="Script" uid="uid://buqlr4ke6ohb5" path="res://icon.gd" id="4_fygpe"]
+[ext_resource type="Script" uid="uid://dsm7ln7nctjl1" path="res://spring_arm_pivot.gd" id="4_kg865"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_07qap"]
+sky_top_color = Color(0.22794971, 0.44662195, 0.75533336, 1)
+sky_horizon_color = Color(0.7812319, 0.89276266, 0.8552346, 1)
+ground_bottom_color = Color(0.23137255, 0.45882353, 0, 1)
+ground_horizon_color = Color(0.7812319, 0.89276266, 0.8552346, 1)
+energy_multiplier = 1.3
+
+[sub_resource type="Sky" id="Sky_7fr0t"]
+sky_material = SubResource("ProceduralSkyMaterial_07qap")
+
+[sub_resource type="Environment" id="Environment_jo2bd"]
+background_mode = 2
+sky = SubResource("Sky_7fr0t")
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fygpe"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3woe0"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fygpe"]
+margin = 0.15
+radius = 0.2
+
+[node name="node1" type="Node3D" unique_id=1220831814]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=358307300]
+environment = SubResource("Environment_jo2bd")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1982764443]
+transform = Transform3D(1, 0, 0, 0, -0.08715579, 0.9961947, 0, -0.9961947, -0.08715579, 0, 11, 12)
+shadow_enabled = true
+directional_shadow_split_1 = 0.123
+
+[node name="Icon" type="Sprite3D" parent="." unique_id=508607648]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.89, 2, 1.951)
+texture = ExtResource("3_j1dg6")
+script = ExtResource("4_fygpe")
+
+[node name="Home" type="CSGCombiner3D" parent="." unique_id=145802226]
+use_collision = true
+
+[node name="MainFloor1" type="CSGBox3D" parent="Home" unique_id=2126991824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 0)
+size = Vector3(36.2, 0.2, 24)
+
+[node name="Floor1K_G" type="CSGBox3D" parent="Home" unique_id=2029941711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3.55, 0)
+size = Vector3(0.2, 7, 24)
+
+[node name="W_Wall_L" type="CSGBox3D" parent="Home" unique_id=2101008918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 3.55, 11.9)
+size = Vector3(36, 7, 0.2)
+
+[node name="W_Wall_R" type="CSGBox3D" parent="Home" unique_id=831559757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 3.55, -12)
+size = Vector3(36, 7, 0.2)
+
+[node name="W_Wall_Out" type="CSGBox3D" parent="Home" unique_id=1283194357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 3.5500002, 0)
+size = Vector3(0.1, 7, 24)
+
+[node name="Kitchen_Wall" type="CSGBox3D" parent="Home" unique_id=185504069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.8, 0)
+size = Vector3(0.2, 3.5, 24)
+
+[node name="Kitchen_Ceiling" type="CSGBox3D" parent="Home" unique_id=1711045229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 3.5, 0)
+size = Vector3(11, 0.1, 24)
+
+[node name="Kitchen_Door" type="CSGBox3D" parent="Home" unique_id=1239983764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.2, -7)
+operation = 2
+size = Vector3(0.4, 2.2, 1.2)
+
+[node name="2nd_Floor_Wall1" type="CSGBox3D" parent="Home" unique_id=847350957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 5.3, 0)
+size = Vector3(0.2, 3.5, 24)
+
+[node name="Ramp" type="CSGBox3D" parent="Home" unique_id=1559409394]
+transform = Transform3D(0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0, 1, 12.433, 1.75, -11)
+size = Vector3(8, 0.2, 2)
+
+[node name="2nd_Floor_Middle_Wall" type="CSGBox3D" parent="Home" unique_id=1415622344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 5.3, 0)
+size = Vector3(8, 3.5, 0.1)
+
+[node name="2nd_floor_door_r" type="CSGBox3D" parent="Home" unique_id=1876899164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 4.55, -9)
+operation = 2
+size = Vector3(0.4, 2, 1.2)
+
+[node name="2nd_floor_door_L" type="CSGBox3D" parent="Home" unique_id=740829533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 4.55, 3)
+operation = 2
+size = Vector3(0.4, 2, 1.2)
+
+[node name="Storage_Wall" type="CSGBox3D" parent="Home" unique_id=2089290509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 1.7, 5.85)
+size = Vector3(0.2, 3.3, 12.1)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Home" unique_id=826163952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.55, 3.45, 10.3)
+size = Vector3(25, 0.2, 3)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Home" unique_id=1419703551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.55, 3.45, 7.3)
+size = Vector3(25, 0.2, 3)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Home" unique_id=317641565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.55, 3.45, 4.3)
+size = Vector3(25, 0.2, 3)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Home" unique_id=936336469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.55, 3.45, 1.3000002)
+size = Vector3(25, 0.2, 3)
+
+[node name="yusi" type="CharacterBody3D" parent="." unique_id=1520101983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.0593815, 4.213429, 0)
+collision_layer = 2
+script = ExtResource("3_fygpe")
+walk_speed = 4.0
+sprint_speed = 7.0
+rotation_speed = 4.5
+push_force = 0.8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="yusi" unique_id=847973751]
+shape = SubResource("BoxShape3D_fygpe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="yusi" unique_id=2126764205]
+mesh = SubResource("BoxMesh_3woe0")
+
+[node name="SpringArmPivot" type="Node3D" parent="yusi" unique_id=2084546929]
+script = ExtResource("4_kg865")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="yusi/SpringArmPivot" unique_id=349755673]
+shape = SubResource("SphereShape3D_fygpe")
+spring_length = 4.0
+
+[node name="Camera3D" type="Camera3D" parent="yusi/SpringArmPivot/SpringArm3D" unique_id=64581533]
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=2068393753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, 11)
+shadow_enabled = true
+shadow_bias = 0.05
+area_size = Vector2(8, 8)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=809409122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -10)
+light_color = Color(0.9806008, 0.8990833, 0.92520726, 1)
+light_energy = 2.081
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_blur = 3.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1075218849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 3, 6)
+light_color = Color(0.9806008, 0.8990833, 0.92520726, 1)
+light_energy = 2.081
+shadow_enabled = true
+shadow_bias = 0.5
+shadow_blur = 3.0
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=2146160089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 3, 5)
+light_color = Color(0.9806008, 0.8990833, 0.92520726, 1)
+light_energy = 2.081
+shadow_enabled = true
+shadow_bias = 0.5
+shadow_blur = 3.0

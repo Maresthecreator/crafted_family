@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d0jnv06jij43m"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_7qwnq"]
+
+[sub_resource type="Skin" id="Skin_07qap"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nc3ig"]
+
+[node name="Fallen_block" type="RigidBody3D" unique_id=2011875332]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1330682400]
+mesh = SubResource("SphereMesh_7qwnq")
+skin = SubResource("Skin_07qap")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=971248172]
+shape = SubResource("SphereShape3D_nc3ig")
