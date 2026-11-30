@@ -21,7 +21,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump_space_bar") and is_on_floor():
 		velocity.y = jump_velocity
 
-	# 3. Hız belirleme (Shift basılıysa koşma)
+	# 3. Hız belirleme Shift basılıysa koşma
 	var current_speed := sprint_speed if Input.is_action_pressed("sprint_shift") else walk_speed
 
 	# 4. WASD girdisini al ve kameranın baktığı yöne çevir

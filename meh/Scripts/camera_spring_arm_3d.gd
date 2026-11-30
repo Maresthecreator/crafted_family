@@ -3,8 +3,8 @@ extends Node3D
 @export var mouse_sensibility: float = 0.005
 @export_range(-90.0, 0.0, 0.1, "radians_as_degrees") var min_vertical_angle: float = -PI / 2
 @export_range(0.0, 90.0, 0.1, "radians_as_degrees") var max_vertical_angle: float = PI / 4
-@export var min_zoom: float = 2.0   # En yakın mesafe (karakterin içine girmesin)
-@export var max_zoom: float = 8.0   # En uzak mesafe (ev dışına taşmasın)
+@export var min_zoom: float = 2.0   # En yakın mesafe karakterin içine girmesin
+@export var max_zoom: float = 8.0   # En uzak mesafe çok uzaklaşmasın
 @export var zoom_step: float = 0.5  # Her tekerlek çevirmede ne kadar yaklaşsın
 
 @onready var spring_arm: SpringArm3D = $SpringArm3D
